@@ -164,6 +164,8 @@ async fn measure(first: &Running, second: &Running) -> (f64, f64) {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+// Windows CI runners cannot keep a steady loopback rate, so this timing test is Unix only.
+#[cfg_attr(windows, ignore)]
 async fn the_high_priority_download_gets_most_of_a_shared_site_and_a_switch_flips_it() {
     let url = start_server().await;
     let dir = tempfile::tempdir().expect("temp dir");
