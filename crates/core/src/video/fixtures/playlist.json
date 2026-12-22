@@ -1,0 +1,12 @@
+{
+  "_type": "playlist",
+  "id": "PL1",
+  "title": "My Playlist",
+  "entries": [
+    {"_type": "url", "ie_key": "Youtube", "id": "one", "url": "https://www.youtube.com/watch?v=one", "title": "First"},
+    null,
+    {"_type": "url", "ie_key": "Youtube", "id": "two", "url": "https://www.youtube.com/watch?v=two", "title": "Second"},
+    {"_type": "url", "id": "three", "url": "ftp://example.com/three", "title": "Bad scheme"},
+    {"_type": "url", "id": "four", "webpage_url": "https://vimeo.com/4"}
+  ]
+}

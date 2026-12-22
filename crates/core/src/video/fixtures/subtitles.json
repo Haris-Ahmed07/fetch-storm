@@ -1,0 +1,19 @@
+{
+  "id": "sub123",
+  "title": "Subtitled Talk",
+  "formats": [
+    {"format_id": "18", "vcodec": "avc1", "acodec": "mp4a.40.2", "height": 360, "filesize": 5000}
+  ],
+  "subtitles": {
+    "fr": [{"ext": "vtt", "name": "French"}, {"ext": "srt", "name": "French"}],
+    "en": [{"ext": "vtt", "name": "English"}],
+    "de": [{"ext": "vtt"}],
+    "live_chat": [{"ext": "json", "name": "Live chat"}],
+    "--exec": [{"ext": "vtt", "name": "Bad"}]
+  },
+  "automatic_captions": {
+    "en": [{"ext": "vtt", "name": "English"}],
+    "ja": [{"ext": "vtt", "name": "Japanese"}],
+    "af": [{"ext": "vtt", "name": "Afrikaans"}]
+  }
+}

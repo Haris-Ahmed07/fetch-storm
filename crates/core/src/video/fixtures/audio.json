@@ -1,0 +1,14 @@
+{
+  "id": "multi1",
+  "title": "Multi Audio",
+  "formats": [
+    {"format_id": "a-en", "vcodec": "none", "acodec": "opus", "language": "en"},
+    {"format_id": "a-en2", "vcodec": "none", "acodec": "mp4a.40.2", "language": "en"},
+    {"format_id": "a-hi", "vcodec": "none", "acodec": "opus", "language": "hi"},
+    {"format_id": "a-pt", "vcodec": "none", "acodec": "opus", "language": "pt-BR"},
+    {"format_id": "a-bad", "vcodec": "none", "acodec": "opus", "language": "--exec"},
+    {"format_id": "a-none", "vcodec": "none", "acodec": "opus"},
+    {"format_id": "v-fr", "vcodec": "avc1", "acodec": "none", "height": 720, "language": "fr"},
+    {"format_id": "s", "vcodec": "none", "acodec": "none", "language": "de"}
+  ]
+}

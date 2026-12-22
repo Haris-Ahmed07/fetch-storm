@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>FetchStorm remote</title>
+<style nonce="{{nonce}}">
+:root{--bg:#0c0d11;--surface:#101116;--raised:#15161c;--raised-active:#22242c;--border:#23252e;--border-control:#5e6370;--text:#eceef2;--text-secondary:#b4b7c2;--text-muted:#8e92a0;--accent:#ff6a3d;--on-accent:#14100e;--ok:#7fc8a0;--err:#e8837f;--warn:#d9b26a;--track:#1f212a;--radius:10px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0 16px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,button{font:inherit;color:inherit;min-height:48px;border-radius:var(--radius);border:1px solid var(--border-control);background:var(--raised);padding:0 16px}
+input{width:100%}
+button{cursor:pointer;border-color:var(--border)}
+button:active{background:var(--raised-active)}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.row{display:flex;gap:8px;margin-bottom:16px}
+.row input{flex:1}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.name{font-weight:600;overflow-wrap:anywhere}
+.meta{color:var(--text-secondary);font-size:14px;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+progress{width:100%;height:8px;accent-color:var(--accent);background:var(--track)}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1;min-height:48px}
+.msg{min-height:24px;color:var(--warn)}
+.msg.bad{color:var(--err)}
+.empty{color:var(--text-muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>FetchStorm</h1>
+<p id="msg" class="msg" role="status"></p>
+<form id="login" hidden>
+<label for="pin">PIN shown on your computer</label>
+<div class="row">
+<input id="pin" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required>
+<button class="primary" type="submit">Connect</button>
+</div>
+</form>
+<section id="app" hidden>
+<form id="add" class="row">
+<input id="link" type="url" inputmode="url" placeholder="Paste a link" aria-label="Link to download" required>
+<button class="primary" type="submit">Add</button>
+</form>
+<div id="list" aria-live="off"></div>
+</section>
+</main>
+<script nonce="{{nonce}}">
+"use strict";
+var POLL_MS = 2000;
+var timer = 0;
+var $ = function (id) { return document.getElementById(id); };
+
+function say(text, bad) {
+  var el = $("msg");
+  el.textContent = text || "";
+  el.className = bad ? "msg bad" : "msg";
+}
+
+function show(loggedIn) {
+  $("login").hidden = loggedIn;
+  $("app").hidden = !loggedIn;
+}
+
+function api(method, path, body) {
+  var options = { method: method, headers: {}, credentials: "same-origin" };
+  if (body !== undefined) {
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+  return fetch(path, options).then(function (res) {
+    if (res.status === 401) { stop(); show(false); throw new Error("Enter the PIN."); }
+    return res.json().catch(function () { return {}; }).then(function (data) {
+      if (!res.ok) { throw new Error(data.error || "Request failed."); }
+      return data;
+    });
+  });
+}
+
+function size(n) {
+  var units = ["B", "KB", "MB", "GB", "TB"], i = 0;
+  while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+  return (i === 0 ? n : n.toFixed(1)) + " " + units[i];
+}
+
+function button(label, onclick) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.textContent = label;
+  b.addEventListener("click", onclick);
+  return b;
+}
+
+function act(method, path) {
+  api(method, path).then(refresh).catch(function (e) { say(e.message, true); });
+}
+
+function card(d) {
+  var box = document.createElement("div");
+  box.className = "card";
+  var name = document.createElement("div");
+  name.className = "name";
+  name.textContent = d.name;
+  var meta = document.createElement("div");
+  meta.className = "meta";
+  var parts = [d.status];
+  if (d.total) { parts.push(Math.floor(d.downloaded * 100 / d.total) + "%"); }
+  parts.push(size(d.downloaded) + (d.total ? " of " + size(d.total) : ""));
+  if (d.status === "downloading") { parts.push(size(d.speed) + "/s"); }
+  meta.textContent = parts.join(" - ");
+  box.appendChild(name);
+  box.appendChild(meta);
+  if (d.total) {
+    var bar = document.createElement("progress");
+    bar.max = d.total;
+    bar.value = Math.min(d.downloaded, d.total);
+    bar.setAttribute("aria-label", "Progress of " + d.name);
+    box.appendChild(bar);
+  }
+  var actions = document.createElement("div");
+  actions.className = "actions";
+  var base = "/api/downloads/" + d.id;
+  if (d.status === "downloading" || d.status === "queued") {
+    actions.appendChild(button("Pause", function () { act("POST", base + "/pause"); }));
+  } else if (d.status === "paused" || d.status === "failed") {
+    actions.appendChild(button(d.status === "failed" ? "Retry" : "Resume", function () { act("POST", base + "/resume"); }));
+  }
+  actions.appendChild(button("Remove", function () {
+    if (window.confirm("Remove this row? The finished file stays on the computer.")) { act("DELETE", base); }
+  }));
+  box.appendChild(actions);
+  return box;
+}
+
+function render(rows) {
+  var list = $("list");
+  list.textContent = "";
+  if (rows.length === 0) {
+    var empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No downloads yet.";
+    list.appendChild(empty);
+    return;
+  }
+  rows.forEach(function (d) { list.appendChild(card(d)); });
+}
+
+function stop() { clearTimeout(timer); timer = 0; }
+
+function refresh() {
+  stop();
+  return api("GET", "/api/downloads").then(function (data) {
+    say("");
+    show(true);
+    render(data.downloads);
+    timer = setTimeout(refresh, POLL_MS);
+  }).catch(function (e) {
+    say(e.message, true);
+    if (!$("login").hidden) { return; }
+    timer = setTimeout(refresh, POLL_MS);
+  });
+}
+
+$("login").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  api("POST", "/api/login", { pin: $("pin").value }).then(function () {
+    $("pin").value = "";
+    refresh();
+  }).catch(function (e) { say(e.message, true); });
+});
+
+$("add").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  api("POST", "/api/downloads", { urls: [$("link").value] }).then(function () {
+    $("link").value = "";
+    say("Link sent to the computer.");
+    refresh();
+  }).catch(function (e) { say(e.message, true); });
+});
+
+refresh();
+</script>
+</body>
+</html>

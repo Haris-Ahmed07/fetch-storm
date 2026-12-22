@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="FetchStorm logo">
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="#0C0D11" stroke="#2A2C35" stroke-width="2"/>
+  <g transform="translate(24 24) scale(3.333)" fill="#FF6A3D" fill-opacity="0.18" stroke="#FF6A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+  </g>
+</svg>

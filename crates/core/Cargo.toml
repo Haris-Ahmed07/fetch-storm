@@ -1,0 +1,37 @@
+[package]
+name = "fetchstorm-core"
+description = "Core library for the FetchStorm download manager"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+directories.workspace = true
+fs4.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+semver = "1"
+thiserror.workspace = true
+percent-encoding.workspace = true
+reqwest.workspace = true
+tokio = { workspace = true, features = ["net"] }
+tokio-util.workspace = true
+librqbit.workspace = true
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+sha1 = "0.11"
+md-5 = "0.11"
+scraper = "0.29"
+sha2 = "0.11"
+getrandom = "0.3"
+subtle = "2"
+
+[dev-dependencies]
+axum = "0.8"
+futures-util = "0.3"
+tempfile = "3"
+tokio = { workspace = true, features = ["rt-multi-thread", "net"] }

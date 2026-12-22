@@ -1,0 +1,5 @@
+/* The banner's own layout lives in main.css with the other banners. */
+.banner-update .spacer {
+  flex: 1;
+  min-width: 0;
+}

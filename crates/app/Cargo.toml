@@ -1,0 +1,31 @@
+[package]
+name = "fetchstorm"
+description = "FetchStorm download manager desktop app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+dioxus.workspace = true
+serde_json.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+futures-util = { version = "0.3", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png"] }
+open = "5"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+rfd = "0.18"
+fetchstorm-core.workspace = true
+fs4.workspace = true
+interprocess = "2.4"
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+tokio-util.workspace = true
+arboard = { version = "3.7.0", default-features = false }
+notify-rust = "4.19.0"
+
+[dev-dependencies]
+dioxus-ssr = "0.7"
+tempfile = "3"

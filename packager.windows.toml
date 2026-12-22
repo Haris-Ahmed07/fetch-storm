@@ -1,0 +1,34 @@
+# cargo-packager config for the Windows builds (NSIS setup .exe and .msi).
+# The portable .zip is made by scripts/package-windows.sh.
+# Set so cargo-packager skips its Cargo.toml lookup, which fails on a named config file.
+name = "fetchstorm"
+product-name = "FetchStorm"
+identifier = "com.harisahmed07.fetchstorm"
+version = "0.1.0"
+description = "Download manager for videos and files"
+authors = ["Haris Ahmed <haris.14787@gmail.com>"]
+publisher = "Haris Ahmed"
+homepage = "https://github.com/Haris-Ahmed07/fetch-storm"
+license-file = "LICENSE"
+copyright = "Copyright (c) 2026 Haris Ahmed"
+formats = ["nsis", "wix"]
+out-dir = "dist"
+binaries-dir = "target/release"
+binaries = [{ path = "fetchstorm", main = true }]
+icons = ["crates/app/icons/32x32.png", "crates/app/icons/256x256.png", "crates/app/icons/icon.ico"]
+
+# On Windows, resources are installed next to the exe, which is the first
+# folder locate_tool searches.
+resources = [
+  { src = "crates/app/tools/windows/yt-dlp.exe", target = "yt-dlp.exe" },
+  { src = "crates/app/tools/windows/ffmpeg.exe", target = "ffmpeg.exe" },
+  { src = "crates/app/tools/windows/ffprobe.exe", target = "ffprobe.exe" },
+  # The shared ffmpeg build needs these DLLs next to the exe files.
+  "crates/app/tools/windows/*.dll",
+  { src = "extension", target = "extension" },
+  { src = "dist/fetchstorm-firefox.xpi", target = "fetchstorm-firefox.xpi" },
+  { src = "THIRD_PARTY_NOTICES.md", target = "THIRD_PARTY_NOTICES.md" },
+]
+
+[nsis]
+installer-mode = "currentUser"

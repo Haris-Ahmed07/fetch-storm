@@ -1,0 +1,8 @@
+target/
+crates/app/tools/*/*
+!crates/app/tools/*/.gitkeep
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+dist/

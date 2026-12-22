@@ -1,0 +1,161 @@
+/* The helper is a normal dialog; only its own parts are styled here. */
+.ext-helper.dialog {
+  width: min(560px, 100%);
+}
+
+.ext-note {
+  margin: calc(var(--space-3) * -1) 0 var(--space-5);
+  color: var(--text-muted);
+}
+
+.ext-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ext-step {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+/* The connector runs from one marker down to the next. */
+.ext-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--control-h-sm);
+  bottom: var(--space-1);
+  left: calc(var(--control-h-sm) / 2);
+  width: 1px;
+  background: var(--border);
+}
+
+.ext-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  background: var(--raised);
+  border: 1px solid var(--border-control);
+  border-radius: 50%;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  flex: none;
+}
+
+.ext-step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ext-step-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h-sm);
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-base);
+  font-weight: 600;
+}
+
+.ext-step-title svg {
+  color: var(--text-muted);
+  flex: none;
+}
+
+.ext-path-row,
+.ext-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ext-path {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.ext-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.ext-hint kbd {
+  padding: 1px var(--space-2);
+  background: var(--raised);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+}
+
+.ext-manual {
+  margin: var(--space-2) 0 0;
+  color: var(--warn);
+  overflow-wrap: anywhere;
+}
+
+.ext-notice {
+  margin: 0 0 var(--space-4);
+  color: var(--ok);
+  overflow-wrap: anywhere;
+}
+
+/* Firefox is the quiet option: a flat card, no accent. */
+.ext-firefox {
+  padding: var(--space-4);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.ext-firefox .ext-steps {
+  margin-top: var(--space-4);
+}
+
+.ext-firefox .ext-step:last-child {
+  padding-bottom: var(--space-4);
+}
+
+.ext-install {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-soft);
+}
+
+.ext-install-title {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.ext-heading {
+  margin: 0;
+  font-size: var(--font-base);
+  font-weight: 600;
+}
+
+@media (max-width: 599px) {
+  .ext-line {
+    flex-wrap: wrap;
+  }
+}

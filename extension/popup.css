@@ -1,0 +1,32 @@
+body {
+  width: 260px;
+  margin: 0;
+  padding: 12px 14px;
+  background: #0f1115;
+  color: #e6e8ec;
+  font: 13px system-ui, sans-serif;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.status {
+  margin: 0 0 10px;
+  color: #9aa3b2;
+}
+.status.ok {
+  color: #4ade80;
+}
+.status.down {
+  color: #f87171;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #9aa3b2;
+}

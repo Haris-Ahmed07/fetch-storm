@@ -1,0 +1,50 @@
+# cargo-packager config for the Linux builds (AppImage and .deb).
+# Run it from the repo root: scripts/package-linux.sh
+# Set so cargo-packager skips its Cargo.toml lookup, which fails on a named config file.
+name = "fetchstorm"
+product-name = "FetchStorm"
+identifier = "com.harisahmed07.fetchstorm"
+version = "0.1.0"
+description = "Download manager for videos and files"
+authors = ["Haris Ahmed <haris.14787@gmail.com>"]
+publisher = "Haris Ahmed"
+homepage = "https://github.com/Haris-Ahmed07/fetch-storm"
+license-file = "LICENSE"
+copyright = "Copyright (c) 2026 Haris Ahmed"
+formats = ["appimage", "deb"]
+out-dir = "dist"
+binaries-dir = "target/release"
+binaries = [{ path = "fetchstorm", main = true }]
+icons = [
+  "crates/app/icons/32x32.png",
+  "crates/app/icons/128x128.png",
+  "crates/app/icons/256x256.png",
+  "crates/app/icons/512x512.png",
+]
+
+# The tools go in usr/bin, next to the binary. locate_tool searches the
+# exe folder first. Resources would land in usr/lib, where it does not look.
+# The .deb does not ship ffmpeg and ffprobe. It depends on the ffmpeg package,
+# which puts both in /usr/bin, where locate_tool finds them. This keeps the .deb small.
+[deb]
+depends = ["libwebkit2gtk-4.1-0", "libgtk-3-0", "libxdo3", "ffmpeg", "python3 (>= 3.9)"]
+section = "net"
+desktop-template = "packaging/fetchstorm.desktop.hbs"
+
+# The .deb ships the small yt-dlp zipapp. It runs on the python3 that the package needs.
+[deb.files]
+"crates/app/tools/linux-deb/yt-dlp" = "usr/bin/yt-dlp"
+"extension" = "usr/bin/extension"
+"dist/fetchstorm-firefox.xpi" = "usr/bin/fetchstorm-firefox.xpi"
+"THIRD_PARTY_NOTICES.md" = "usr/share/doc/fetchstorm/THIRD_PARTY_NOTICES.md"
+
+# The AppImage must run with no other install, so it ships the shared ffmpeg.
+# The ffmpeg programs have the rpath $ORIGIN/../lib, so the libraries go in usr/lib.
+[appimage.files]
+"crates/app/tools/linux/yt-dlp" = "usr/bin/yt-dlp"
+"crates/app/tools/linux/ffmpeg" = "usr/bin/ffmpeg"
+"crates/app/tools/linux/ffprobe" = "usr/bin/ffprobe"
+"crates/app/tools/lib" = "usr/lib"
+"extension" = "usr/bin/extension"
+"dist/fetchstorm-firefox.xpi" = "usr/bin/fetchstorm-firefox.xpi"
+"THIRD_PARTY_NOTICES.md" = "usr/share/doc/fetchstorm/THIRD_PARTY_NOTICES.md"

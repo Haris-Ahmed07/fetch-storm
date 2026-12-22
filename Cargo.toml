@@ -1,0 +1,33 @@
+[workspace]
+members = ["crates/core", "crates/app"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Haris Ahmed <haris.14787@gmail.com>"]
+repository = "https://github.com/Haris-Ahmed07/fetch-storm"
+keywords = ["download-manager", "downloader", "torrent", "yt-dlp", "dioxus"]
+categories = ["network-programming", "gui"]
+
+[workspace.dependencies]
+fetchstorm-core = { path = "crates/core" }
+dioxus = { version = "0.7", features = ["desktop"] }
+directories = "6"
+rusqlite = { version = "0.44", features = ["bundled"] }
+thiserror = "2"
+fs4 = "1"
+percent-encoding = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2"] }
+tokio = { version = "1", features = ["rt", "sync", "time", "fs", "io-util", "macros", "process"] }
+tokio-util = { version = "0.7", default-features = false }
+# rustls keeps the build free of a system OpenSSL, like reqwest above.
+librqbit = { version = "9.1", default-features = false, features = ["rust-tls"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

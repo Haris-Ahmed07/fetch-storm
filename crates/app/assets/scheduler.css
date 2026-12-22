@@ -1,0 +1,93 @@
+.dialog.scheduler {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(560px, 100%);
+}
+
+.dialog.scheduler > * {
+  flex: none;
+}
+
+.dialog.scheduler .dialog-title,
+.dialog.scheduler .dialog-error {
+  margin: 0;
+}
+
+.dialog.scheduler .dialog-actions {
+  margin-top: 0;
+}
+
+.sched-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: calc(var(--space-2) * -1) 0 0;
+  color: var(--text-secondary);
+}
+
+.sched-summary svg {
+  color: var(--text-muted);
+  flex: none;
+}
+
+.sched-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.time-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Large mono digits: the time is the main thing on this card. */
+.time-input {
+  height: 56px;
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-2xl);
+  letter-spacing: 0.04em;
+}
+
+.day-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.day-chip {
+  width: var(--control-h);
+  height: var(--control-h);
+  padding: 0;
+  background: var(--bg-app);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease), color 120ms var(--ease);
+}
+
+.day-chip:hover:not([aria-pressed="true"]) {
+  background: var(--raised-hover);
+  color: var(--text);
+}
+
+.day-chip[aria-pressed="true"] {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 599px) {
+  .sched-times {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
