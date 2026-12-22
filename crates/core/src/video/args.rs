@@ -217,10 +217,9 @@ mod tests {
         assert!(!has(&list, "--audio-multistreams"));
         assert!(!list.contains(&"-x".to_owned()));
         assert_eq!(value_after(&list, "--ffmpeg-location"), "/tools");
-        assert_eq!(
-            value_after(&list, "-o"),
-            "/save/%(title).100B [%(id)s].%(ext)s"
-        );
+        // Built with join so the expected separator matches the platform.
+        let output = Path::new("/save").join("%(title).100B [%(id)s].%(ext)s");
+        assert_eq!(value_after(&list, "-o"), output.to_string_lossy());
         for flag in ["--newline", "--no-colors", "--continue"] {
             assert!(list.contains(&flag.to_owned()), "{flag}");
         }
