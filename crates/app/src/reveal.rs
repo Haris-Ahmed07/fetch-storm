@@ -1,7 +1,9 @@
 //! Shows a download in the system file manager.
 
 use std::path::Path;
-use std::process::{Command, Stdio};
+use std::process::Command;
+#[cfg(not(windows))]
+use std::process::Stdio;
 
 /// Opens the file manager at `file`, with the file selected when it exists.
 /// An unfinished download has no final file yet, so its folder opens instead.
@@ -22,6 +24,7 @@ pub fn show_in_folder(file: &Path, folder: &Path) -> Result<(), String> {
 }
 
 /// Runs a command with no output and reports whether it succeeded.
+#[cfg(not(windows))]
 fn run(command: &mut Command) -> bool {
     command
         .stdin(Stdio::null())

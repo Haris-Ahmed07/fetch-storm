@@ -87,11 +87,18 @@ install_linux_libs() {
 }
 
 download "SHA2-256SUMS" "$work_dir/SHA2-256SUMS"
-fetch_tool "yt-dlp_linux" "linux" "yt-dlp"
-fetch_tool "yt-dlp.exe" "windows" "yt-dlp.exe"
-# The .deb ships this 3 MB zipapp, not the 41 MB binary. It needs python3 3.9 or later.
-fetch_tool "yt-dlp" "linux-deb" "yt-dlp"
 curl --fail --silent --show-error --location --output "$work_dir/ffmpeg.sha256" "$FFMPEG_URL/checksums.sha256"
-fetch_ffmpeg "linux" "linux64" "tar.xz" ""
-fetch_ffmpeg "windows" "win64" "zip" ".exe"
+# Windows cannot unpack the symlinks in the Linux ffmpeg archive, so each OS fetches only its own tools.
+case "$(uname -s)" in
+  MINGW* | MSYS* | CYGWIN*)
+    fetch_tool "yt-dlp.exe" "windows" "yt-dlp.exe"
+    fetch_ffmpeg "windows" "win64" "zip" ".exe"
+    ;;
+  *)
+    fetch_tool "yt-dlp_linux" "linux" "yt-dlp"
+    # The .deb ships this 3 MB zipapp, not the 41 MB binary. It needs python3 3.9 or later.
+    fetch_tool "yt-dlp" "linux-deb" "yt-dlp"
+    fetch_ffmpeg "linux" "linux64" "tar.xz" ""
+    ;;
+esac
 echo "Done. Tools are in $TOOLS_DIR"

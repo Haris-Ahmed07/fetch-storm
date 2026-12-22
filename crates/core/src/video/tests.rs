@@ -1,9 +1,13 @@
 //! Tests of reading video info: parsing, error texts and a fake yt-dlp.
 
+#[cfg(unix)]
 use std::path::Path;
+#[cfg(unix)]
 use std::time::Duration;
 
-use super::info::{channel_videos_url, cookie_error, error_line, fetch_info, fetch_info_within};
+use super::info::{channel_videos_url, cookie_error, error_line};
+#[cfg(unix)]
+use super::info::{fetch_info, fetch_info_within};
 use super::parse::parse_info;
 use super::quality::{default_height, playlist_qualities};
 use super::types::{MediaInfo, Quality};
