@@ -316,9 +316,13 @@ mod tests {
 
     #[test]
     fn the_firefox_manifest_sits_in_the_firefox_folder() {
+        // Built with join so the expected separator matches the platform.
+        let expected = std::path::Path::new("/opt/fetchstorm/extension")
+            .join("firefox")
+            .join("manifest.json");
         assert_eq!(
             firefox_manifest_path("/opt/fetchstorm/extension"),
-            "/opt/fetchstorm/extension/firefox/manifest.json"
+            expected.display().to_string()
         );
     }
 
